@@ -864,7 +864,7 @@
   .property-card:nth-child(5) { animation-delay: 0.2s; }
   .property-card:nth-child(6) { animation-delay: 0.25s; }
 
-  /* ─── LISTINGS LAYOUT (light, edge-to-edge map + photo cards) ─── */
+  /* ─── LISTINGS LAYOUT (edge-to-edge map + photo cards) ─── */
   :root { --accent-text: var(--accent); }
 
   /* Dark filter strip */
@@ -909,26 +909,14 @@
   }
   .toolbar .filter-actions { padding-top: 0; }
   .toolbar .btn-filter, .toolbar .btn-clear { padding: 9px 16px; border-radius: 6px; }
-  .toolbar .btn-clear { background: #6b7280; border-color: #6b7280; color: #fff; }
-  .toolbar .btn-clear:hover { background: #7b8494; border-color: #7b8494; color: #fff; }
+  .toolbar .btn-clear { background: #3a4050; border-color: #3a4050; color: #fff; }
+  .toolbar .btn-clear:hover { background: #4a5163; border-color: #4a5163; color: #fff; }
 
-  /* Light section: same variable names, light values, so popups and
-     states inside it follow along. */
+  /* Listings area keeps the dark theme of the rest of the page */
   .listings-section {
-    --bg-secondary: #e6e9ee;
-    --bg-card: #ffffff;
-    --bg-card-hover: #ffffff;
-    --border: #dfe2e7;
-    --border-light: #cfd4dc;
-    --text-primary: #1b1f26;
-    --text-secondary: #4b5563;
-    --text-muted: #6b7280;
-    --accent-text: #8a6a3b;
-    --green: #15803d;
-    --yellow: #b45309;
-    --shadow: 0 8px 22px rgba(0,0,0,0.14);
-    background: #f3f4f6;
+    background: var(--bg-primary);
     color: var(--text-primary);
+    border-top: 1px solid var(--border);
   }
   .listings-section + .site-footer { margin-top: 0; }
 
@@ -955,7 +943,7 @@
     padding: 16px 20px 24px;
   }
   .results-col::-webkit-scrollbar { width: 6px; }
-  .results-col::-webkit-scrollbar-thumb { background: #c5cad3; border-radius: 6px; }
+  .results-col::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 6px; }
 
   .results-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
   .sort-select, .btn-hide-map {
@@ -966,9 +954,9 @@
     color: #fff;
     cursor: pointer;
   }
-  .sort-select { background: #14161a; }
-  .btn-hide-map { display: inline-flex; align-items: center; gap: 6px; background: #6b7280; }
-  .btn-hide-map:hover { background: #5b6370; }
+  .sort-select { background: var(--bg-card); border: 1px solid var(--border-light); }
+  .btn-hide-map { display: inline-flex; align-items: center; gap: 6px; background: #3a4050; }
+  .btn-hide-map:hover { background: #4a5163; }
   .results-count { margin-left: auto; font-size: 0.95rem; color: var(--text-primary); }
 
   .cards-container {
@@ -991,7 +979,7 @@
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 6px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
   }
   .property-card:hover { background: var(--bg-card); border-color: var(--border-light); }
   .property-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
@@ -1037,7 +1025,7 @@
     text-transform: uppercase;
   }
   .card-badge.pending { color: #b45309; }
-  .card-badge.coming-soon { color: #8a6a3b; }
+  .card-badge.coming-soon { color: #7a5c30; }
 
   .card-body { display: flex; flex-direction: column; flex: 1; gap: 12px; padding: 14px 16px 16px; }
   .card-price { font-size: 1.6rem; font-weight: 700; line-height: 1.1; color: var(--accent-text); }
@@ -1063,7 +1051,7 @@
     transition: filter 0.15s ease;
   }
   .card-actions a:hover { filter: brightness(1.08); }
-  .card-actions .btn-details { background: #4b5563; color: #fff; }
+  .card-actions .btn-details { background: #343a46; color: #fff; }
   .card-actions .btn-apply { background: var(--accent); color: #14161a; }
 
   .popup-price { color: var(--accent-text); }
