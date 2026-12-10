@@ -1,20 +1,20 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-10T15:33:56.152Z",
+    "lastUpdated": "2026-12-10T19:14:03.681Z",
     "source": "https://greyrockcommercial.appfolio.com/listings",
     "listingCount": 5,
     "noVacancies": false,
     "previousCount": 5,
     "hasChanges": true,
-    "contentHash": "-qnt8ns",
-    "scrapeDurationMs": 7899,
+    "contentHash": "-yxn7mx",
+    "scrapeDurationMs": 7879,
     "warnings": [],
     "version": "2.0.0"
   },
   "listings": [
     {
       "id": "9f9aa48c-278a-4ce7-aec0-dd64293ee8ae",
-      "title": "565 Cabarrus Ave W, Concord, NC 28027\n    MAP",
+      "title": "565 Cabarrus Ave W, Concord, NC 28027 MAP",
       "address": "565 Cabarrus Ave W, Concord, NC 28027",
       "city": "Concord",
       "type": "Commercial",
@@ -51,12 +51,12 @@
       ],
       "detailUrl": "https://greyrockcommercial.appfolio.com/listings/detail/9f9aa48c-278a-4ce7-aec0-dd64293ee8ae",
       "applyUrl": "https://greyrockcommercial.appfolio.com/listings/rental_applications/new?listable_uid=9f9aa48c-278a-4ce7-aec0-dd64293ee8ae&source=Website",
-      "lat": 35.40782321525312,
-      "lng": -80.57893335852967
+      "lat": 35.40771918124708,
+      "lng": -80.57780708698762
     },
     {
       "id": "095f91bb-0eef-4204-bf84-1642382604af",
-      "title": "354 Union Cemetery Rd. SW, Concord, NC 28027\n    MAP",
+      "title": "354 Union Cemetery Rd. SW, Concord, NC 28027 MAP",
       "address": "354 Union Cemetery Rd. SW, Concord, NC 28027",
       "city": "Concord",
       "type": "Commercial",
@@ -79,12 +79,12 @@
       ],
       "detailUrl": "https://greyrockcommercial.appfolio.com/listings/detail/095f91bb-0eef-4204-bf84-1642382604af",
       "applyUrl": "https://greyrockcommercial.appfolio.com/listings/rental_applications/new?listable_uid=095f91bb-0eef-4204-bf84-1642382604af&source=Website",
-      "lat": 35.41075390355996,
-      "lng": -80.57898598451133
+      "lat": 35.410357567309894,
+      "lng": -80.58121022344032
     },
     {
       "id": "12cfc941-0500-4ecd-9d6c-028f85d622f0",
-      "title": "2035 Wilshire Ct SW, Concord, NC 28025\n    MAP",
+      "title": "2035 Wilshire Ct SW, Concord, NC 28025 MAP",
       "address": "2035 Wilshire Ct SW, Concord, NC 28025",
       "city": "Concord",
       "type": "Commercial",
@@ -94,7 +94,7 @@
       "rentPerSF": 13.4,
       "description": "**PENDING** Industrial / Flex Space for Lease – Prime Concord Location\n\n2035 Wilshire Court SW | Concord, NC 28025\n\nExcellent opportunity to lease a versatile 2,682 SF industrial/flex property situated on approximately 0.77 acres in an established Concord industrial area.\n\nPreviously occupied by a hydraulic and machinery repair business, this property offers a functional layout ideal for automotive-related services, equipment repair, contractors, light manufacturing, warehousing, and other permitted industrial uses.\n\nThe building features a spacious open workshop with three overhead garage doors, a customer reception/waiting area, two office spaces, and a bathroom. The property also offers a generous paved area for parking, vehicle access, and maneuverability.\n\nConveniently located near Highway 601, US-29, and the I-85 corridor, providing accessibility throughout Concord, Cabarrus County, and the greater Charlotte region.\n\nProperty Highlights:\n\n-2,682 SF industrial/flex building\n-Approximately 0.77-acre parcel\n-I-1 industrial zoning\n-Three overhead garage doors\n-Large open workshop/warehouse area\n-Reception/waiting area and two offices\n-One bathroom\n-Paved parking and vehicle maneuvering area\n-Steel-frame construction\n-Convenient access to major transportation corridors\n\nRental Terms\n\n-Monthly Rent: $2,995\n-Lease Type: Modified Gross\n-Application Fee: $120\n\nAvailable: November 1, 2026\n\nFor additional information or to schedule a private tour, contact GreyRock Commercial Real Estate at (704) 707-4656.\n\nAll proposed uses are subject to applicable zoning requirements and landlord approval.",
       "available": "Now",
-      "status": "available",
+      "status": "pending",
       "utilities": null,
       "imageUrl": "https://images.cdn.appfolio.com/greyrockcommercial/images/d6b8ca17-b8fa-46d0-9289-ac9bdb9c9d94/medium.jpg",
       "imageUrls": [
@@ -111,12 +111,12 @@
       ],
       "detailUrl": "https://greyrockcommercial.appfolio.com/listings/detail/12cfc941-0500-4ecd-9d6c-028f85d622f0",
       "applyUrl": "https://greyrockcommercial.appfolio.com/listings/rental_applications/new?listable_uid=12cfc941-0500-4ecd-9d6c-028f85d622f0&source=Website",
-      "lat": 35.41032223867287,
-      "lng": -80.57739353088365
+      "lat": 35.41043682174897,
+      "lng": -80.57904130922242
     },
     {
       "id": "75473018-bd95-4e11-9976-b673661e1fa2",
-      "title": "109 Professional Park Dr. - Suite 100, Mooresville, NC 28117\n    MAP",
+      "title": "109 Professional Park Dr. - Suite 100, Mooresville, NC 28117 MAP",
       "address": "109 Professional Park Dr. - Suite 100, Mooresville, NC 28117",
       "city": "Mooresville",
       "type": "Commercial",
@@ -145,12 +145,12 @@
       ],
       "detailUrl": "https://greyrockcommercial.appfolio.com/listings/detail/75473018-bd95-4e11-9976-b673661e1fa2",
       "applyUrl": "https://greyrockcommercial.appfolio.com/listings/rental_applications/new?listable_uid=75473018-bd95-4e11-9976-b673661e1fa2&source=Website",
-      "lat": 35.58686398124717,
-      "lng": -80.80919528456391
+      "lat": 35.58663482096841,
+      "lng": -80.81012303827208
     },
     {
       "id": "a4c7f993-5d21-4f85-bc11-a05e9076ede2",
-      "title": "109 Professional Park Dr. - Suite 200, Mooresville, NC 28117\n    MAP",
+      "title": "109 Professional Park Dr. - Suite 200, Mooresville, NC 28117 MAP",
       "address": "109 Professional Park Dr. - Suite 200, Mooresville, NC 28117",
       "city": "Mooresville",
       "type": "Commercial",
@@ -198,8 +198,8 @@
       ],
       "detailUrl": "https://greyrockcommercial.appfolio.com/listings/detail/a4c7f993-5d21-4f85-bc11-a05e9076ede2",
       "applyUrl": "https://greyrockcommercial.appfolio.com/listings/rental_applications/new?listable_uid=a4c7f993-5d21-4f85-bc11-a05e9076ede2&source=Website",
-      "lat": 35.582618799863795,
-      "lng": -80.81077369701137
+      "lat": 35.58472652832083,
+      "lng": -80.8105676935781
     }
   ]
 }
