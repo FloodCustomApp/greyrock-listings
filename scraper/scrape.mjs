@@ -133,7 +133,8 @@ function parseDetailPage(html, uuid) {
   let title = null;
   const headings = doc.querySelectorAll('h1, h2, h3');
   for (const h of headings) {
-    const hText = h.textContent.trim();
+    // AppFolio nests a "MAP" link inside the address heading; drop it.
+    const hText = h.textContent.replace(/\s+/g, ' ').replace(/\s*\bMAP$/, '').trim();
     if (hText.length > 5 && hText.length < 300 && !hText.match(/^(Current|Rental|Apply)/i)) {
       title = hText;
       break;
@@ -188,6 +189,12 @@ function parseDetailPage(html, uuid) {
     available = availMatch[1].trim();
   }
 
+  // ── PENDING ──
+  // The client flags a listing with a lease in progress by writing
+  // "**PENDING**" (or PENDING in caps) in the description or title.
+  const pendingFlag = /\*\*\s*[Pp]ending\s*\*\*|\bPENDING\b/;
+  const isPending = pendingFlag.test(description) || pendingFlag.test(title);
+
   // ── COMMERCIAL TYPE & LEASE TYPE ──
   let propertyType = 'Commercial';
   const typeMatch = text.match(/Commercial\s*Type:\s*(\w+)/i);
@@ -225,7 +232,7 @@ function parseDetailPage(html, uuid) {
     rentPerSF,
     description,
     available,
-    status: /now/i.test(available) ? 'available' : 'coming-soon',
+    status: isPending ? 'pending' : (/now/i.test(available) ? 'available' : 'coming-soon'),
     utilities,
     imageUrl: imageUrls[0] || null,    // primary image for card display
     imageUrls: imageUrls,               // all gallery images
