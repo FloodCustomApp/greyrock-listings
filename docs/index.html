@@ -1073,7 +1073,7 @@ function cleanTitle(t) {
 // title is flagged the way the client writes it ("**PENDING** ...").
 function isPending(l) {
   if (l.status === 'pending') return true;
-  const flag = /\*\*\s*pending\s*\*\*|\bPENDING\b/;
+  const flag = /\*\*\s*[Pp]ending\s*\*\*|\bPENDING\b/;
   return flag.test(l.description || '') || flag.test(l.title || '');
 }
 

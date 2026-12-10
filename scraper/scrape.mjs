@@ -192,7 +192,7 @@ function parseDetailPage(html, uuid) {
   // ── PENDING ──
   // The client flags a listing with a lease in progress by writing
   // "**PENDING**" (or PENDING in caps) in the description or title.
-  const pendingFlag = /\*\*\s*pending\s*\*\*|\bPENDING\b/;
+  const pendingFlag = /\*\*\s*[Pp]ending\s*\*\*|\bPENDING\b/;
   const isPending = pendingFlag.test(description) || pendingFlag.test(title);
 
   // ── COMMERCIAL TYPE & LEASE TYPE ──
