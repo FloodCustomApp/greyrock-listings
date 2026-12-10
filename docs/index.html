@@ -863,6 +863,232 @@
   .property-card:nth-child(4) { animation-delay: 0.15s; }
   .property-card:nth-child(5) { animation-delay: 0.2s; }
   .property-card:nth-child(6) { animation-delay: 0.25s; }
+
+  /* ─── LISTINGS LAYOUT (light, edge-to-edge map + photo cards) ─── */
+  :root { --accent-text: var(--accent); }
+
+  /* Dark filter strip */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 12px;
+    padding: 0 20px;
+    background: #14161a;
+    border-top: 1px solid var(--border);
+  }
+  .toolbar .search-bar { flex: 0 0 250px; margin: 12px 0; }
+  .toolbar .search-input {
+    background-color: #fff;
+    border-color: #fff;
+    color: #1b1f26;
+    padding: 9px 12px 9px 38px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background-position: 12px center;
+  }
+  .toolbar .filter-bar {
+    flex: 1 1 600px;
+    margin: 12px 0;
+    padding: 0;
+    gap: 10px;
+    background: none;
+    border: none;
+    border-radius: 0;
+  }
+  .toolbar .filter-group { flex: 1 1 120px; min-width: 120px; max-width: 190px; }
+  .toolbar .filter-group label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .toolbar .filter-group select {
+    background: #2a2f38;
+    border-color: #3a4050;
+    color: #fff;
+    padding: 9px 12px;
+    border-radius: 6px;
+  }
+  .toolbar .filter-actions { padding-top: 0; }
+  .toolbar .btn-filter, .toolbar .btn-clear { padding: 9px 16px; border-radius: 6px; }
+  .toolbar .btn-clear { background: #6b7280; border-color: #6b7280; color: #fff; }
+  .toolbar .btn-clear:hover { background: #7b8494; border-color: #7b8494; color: #fff; }
+
+  /* Light section: same variable names, light values, so popups and
+     states inside it follow along. */
+  .listings-section {
+    --bg-secondary: #e6e9ee;
+    --bg-card: #ffffff;
+    --bg-card-hover: #ffffff;
+    --border: #dfe2e7;
+    --border-light: #cfd4dc;
+    --text-primary: #1b1f26;
+    --text-secondary: #4b5563;
+    --text-muted: #6b7280;
+    --accent-text: #8a6a3b;
+    --green: #15803d;
+    --yellow: #b45309;
+    --shadow: 0 8px 22px rgba(0,0,0,0.14);
+    background: #f3f4f6;
+    color: var(--text-primary);
+  }
+  .listings-section + .site-footer { margin-top: 0; }
+
+  .listings-layout {
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    gap: 0;
+    margin: 0;
+  }
+
+  /* Map runs flush to the left, top and bottom edges */
+  .map-container {
+    position: sticky;
+    top: 0;
+    height: min(100vh, 900px);
+    max-height: none;
+    border: none;
+    border-radius: 0;
+  }
+
+  .results-col {
+    min-width: 0;
+    max-height: min(100vh, 900px);
+    overflow-y: auto;
+    padding: 16px 20px 24px;
+  }
+  .results-col::-webkit-scrollbar { width: 6px; }
+  .results-col::-webkit-scrollbar-thumb { background: #c5cad3; border-radius: 6px; }
+
+  .results-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .sort-select, .btn-hide-map {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font: 500 0.85rem 'DM Sans', sans-serif;
+    color: #fff;
+    cursor: pointer;
+  }
+  .sort-select { background: #14161a; }
+  .btn-hide-map { display: inline-flex; align-items: center; gap: 6px; background: #6b7280; }
+  .btn-hide-map:hover { background: #5b6370; }
+  .results-count { margin-left: auto; font-size: 0.95rem; color: var(--text-primary); }
+
+  .cards-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .listings-layout.map-hidden { grid-template-columns: minmax(0, 1fr); }
+  .listings-layout.map-hidden .map-container { display: none; }
+  .listings-layout.map-hidden .cards-container { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+
+  /* Photo cards */
+  .property-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .property-card:hover { background: var(--bg-card); border-color: var(--border-light); }
+  .property-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+
+  .card-media { position: relative; height: 250px; flex-shrink: 0; overflow: hidden; background: var(--bg-secondary); }
+  .card-media .card-gallery,
+  .card-media .card-image,
+  .card-media .card-image-placeholder { display: block; width: 100%; height: 100%; min-height: 0; max-height: none; }
+  .card-media .card-gallery img { height: 100%; min-height: 0; max-height: none; }
+  .card-media .card-image-placeholder { display: flex; }
+  .card-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0) 45%, rgba(0,0,0,0.8) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .card-media .gallery-dots { display: none; }
+  .card-media .gallery-count { top: 12px; right: 12px; z-index: 3; }
+  .card-overlay-title {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 12px;
+    z-index: 2;
+    color: #fff;
+    font: 700 1.12rem/1.25 'DM Sans', sans-serif;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+    pointer-events: none;
+  }
+  .card-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 3;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .card-badge.pending { color: #b45309; }
+  .card-badge.coming-soon { color: #8a6a3b; }
+
+  .card-body { display: flex; flex-direction: column; flex: 1; gap: 12px; padding: 14px 16px 16px; }
+  .card-price { font-size: 1.6rem; font-weight: 700; line-height: 1.1; color: var(--accent-text); }
+  .card-price span { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; color: var(--accent-text); opacity: 0.85; }
+  .card-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center; }
+  .card-stats .stat svg { width: 26px; height: 26px; color: var(--text-secondary); }
+  .card-stats .stat-value { font-size: 0.95rem; font-weight: 600; line-height: 1.3; color: var(--text-primary); }
+  .card-stats .stat-label { font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+  .card-description { margin-bottom: 0; font-size: 0.88rem; color: var(--text-secondary); }
+  .card-avail { margin-top: auto; font-size: 0.95rem; color: var(--text-primary); }
+  .card-avail.pending strong { color: var(--yellow); }
+
+  .card-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .card-actions a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 12px 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: filter 0.15s ease;
+  }
+  .card-actions a:hover { filter: brightness(1.08); }
+  .card-actions .btn-details { background: #4b5563; color: #fff; }
+  .card-actions .btn-apply { background: var(--accent); color: #14161a; }
+
+  .popup-price { color: var(--accent-text); }
+
+  @media (max-width: 1280px) {
+    .cards-container { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 1024px) {
+    .listings-layout { grid-template-columns: minmax(0, 1fr); }
+    .map-container { position: relative; height: 460px; }
+    .results-col { max-height: none; overflow: visible; }
+    .cards-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 768px) {
+    .toolbar { padding: 0 14px; }
+    .toolbar .search-bar { flex: 1 1 100%; }
+    .toolbar .mobile-filter-btn { padding: 9px 14px; border-radius: 6px; background: #2a2f38; border-color: #3a4050; }
+    .map-container { height: 400px; }
+    .results-col { padding: 14px 14px 20px; }
+    .cards-container, .listings-layout.map-hidden .cards-container { grid-template-columns: minmax(0, 1fr); }
+    .card-media { height: 220px; }
+    .results-count { margin-left: 0; flex-basis: 100%; }
+  }
 </style>
 </head>
 <body>
@@ -911,9 +1137,13 @@
     <a href="https://www.greyrockcre.com/contact">Contact Our Team</a>
   </div>
 
+</div>
+
+<!-- Filter strip -->
+<div class="toolbar">
   <!-- Search Bar + Mobile Filter Toggle -->
   <div class="search-bar" id="searchBar" style="display:none;">
-    <input type="text" class="search-input" id="searchInput" placeholder="Search by address, name, or description...">
+    <input type="text" class="search-input" id="searchInput" placeholder="Search..." aria-label="Search listings">
     <button class="mobile-filter-btn" id="mobileFilterBtn">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
       Filters
@@ -932,7 +1162,7 @@
     <div class="filter-group">
       <label>Min Price</label>
       <select id="filterMinPrice">
-        <option value="">No Min</option>
+        <option value="">Min Price</option>
         <option value="500">$500/mo</option>
         <option value="1000">$1,000/mo</option>
         <option value="2000">$2,000/mo</option>
@@ -943,7 +1173,7 @@
     <div class="filter-group">
       <label>Max Price</label>
       <select id="filterMaxPrice">
-        <option value="">No Max</option>
+        <option value="">Max Price</option>
         <option value="2000">$2,000/mo</option>
         <option value="3000">$3,000/mo</option>
         <option value="5000">$5,000/mo</option>
@@ -969,11 +1199,14 @@
       </select>
     </div>
     <div class="filter-actions">
-      <button class="btn-filter" id="applyFilters">Search</button>
-      <button class="btn-clear" id="clearFilters">Clear</button>
+      <button class="btn-filter" id="applyFilters">Apply Filters</button>
+      <button class="btn-clear" id="clearFilters">Clear Filters</button>
     </div>
   </div>
 
+</div>
+
+<div>
   <!-- Mobile Filter Modal -->
   <div class="filter-overlay" id="filterOverlay"></div>
   <div class="filter-modal" id="filterModal">
@@ -1028,14 +1261,30 @@
     </div>
   </div>
 
-  <!-- Map + Cards Layout (hidden until data loads) -->
+</div>
+
+<!-- Map + Cards Layout (hidden until data loads) -->
+<section class="listings-section">
   <div class="listings-layout" id="listingsLayout" style="display:none;">
     <div class="map-container">
       <div id="map"></div>
     </div>
-    <div class="cards-container" id="cardsContainer"></div>
+    <div class="results-col">
+      <div class="results-bar">
+        <select class="sort-select" id="sortSelect" aria-label="Sort listings">
+          <option value="">Sorted by: Featured</option>
+          <option value="price-asc">Sorted by: Price, low to high</option>
+          <option value="price-desc">Sorted by: Price, high to low</option>
+          <option value="size-desc">Sorted by: Size, largest first</option>
+          <option value="size-asc">Sorted by: Size, smallest first</option>
+        </select>
+        <button type="button" class="btn-hide-map" id="toggleMapBtn">Hide Map</button>
+        <div class="results-count" id="resultsCount"></div>
+      </div>
+      <div class="cards-container" id="cardsContainer"></div>
+    </div>
   </div>
-</div>
+</section>
 
 <!-- Footer -->
 <footer class="site-footer">
@@ -1298,9 +1547,40 @@ function popupHTML(l) {
 
 // ─── RENDER FUNCTIONS ──────────────────────────────────────────────────────────
 
+const STAT_ICONS = {
+  size: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M4 8h3M4 12h3M4 16h3M8 20v-3M12 20v-3M16 20v-3"/><path d="M9 15 19 5M14 5h5v5"/></svg>',
+  rate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.5-1-1.6-1.6-3-1.6-1.8 0-3 .9-3 2.2 0 3 6 1.4 6 4.4 0 1.3-1.3 2.2-3 2.2-1.5 0-2.7-.7-3.2-1.8M12 5.8v1.8M12 16.4v1.8"/></svg>',
+  lease: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>'
+};
+
+let lastRendered = [];
+
+function sortListings(listings) {
+  const mode = document.getElementById('sortSelect')?.value || '';
+  if (!mode) return listings;
+  const [field, dir] = mode.split('-');
+  const key = field === 'price' ? 'rent' : 'sqft';
+  const sign = dir === 'asc' ? 1 : -1;
+  // Listings missing the value always sort last.
+  return [...listings].sort((x, y) => {
+    if (x[key] == null && y[key] == null) return 0;
+    if (x[key] == null) return 1;
+    if (y[key] == null) return -1;
+    return (x[key] - y[key]) * sign;
+  });
+}
+
+function availabilityHTML(l) {
+  if (l.status === 'pending') return '<strong>Lease pending</strong>';
+  if (l.status === 'available') return 'Available <strong>NOW</strong>';
+  return `Available <strong>${l.available || 'soon'}</strong>`;
+}
+
 function renderCards(listings) {
   const container = document.getElementById('cardsContainer');
   const countEl = document.getElementById('listingsCount');
+  const resultsEl = document.getElementById('resultsCount');
+  lastRendered = listings;
 
   if (listings.length === 0) {
     container.innerHTML = `
@@ -1309,25 +1589,27 @@ function renderCards(listings) {
         <p>Try adjusting your filters or clearing the search.</p>
       </div>`;
     countEl.textContent = '0 Properties Found';
+    resultsEl.innerHTML = `Showing <strong>0</strong> of <strong>${LISTINGS.length}</strong> results.`;
     return;
   }
 
   countEl.textContent = `${listings.length} Available Propert${listings.length === 1 ? 'y' : 'ies'}`;
+  resultsEl.innerHTML = `Showing <strong>${listings.length}</strong> of <strong>${LISTINGS.length}</strong> results.`;
 
-  container.innerHTML = listings.map(l => {
-    const rent = l.rent ? `$${l.rent.toLocaleString()}` : 'Contact';
-    const perSF = (l.rent && l.sqft) ? `$${(l.rent / l.sqft * 12).toFixed(2)}` : '—';
-    const sqftDisplay = l.sqft ? l.sqft.toLocaleString() : '—';
-    const imageHTML = l.imageUrl 
+  container.innerHTML = sortListings(listings).map(l => {
+    const rent = l.rent ? `$${l.rent.toLocaleString()} <span>/ MONTH</span>` : 'Contact for pricing';
+    const perSF = (l.rent && l.sqft) ? `$${(l.rent / l.sqft * 12).toFixed(2)}` : null;
+    const alt = escAttr(l.title);
+    const imageHTML = l.imageUrl
       ? (l.imageUrls && l.imageUrls.length > 1
         ? `<div class="card-gallery" data-index="0">
-             ${l.imageUrls.map((url, i) => `<img src="${url}" alt="${l.title}" loading="lazy" class="${i === 0 ? 'active' : ''}">`).join('')}
-             <button class="gallery-nav prev" onclick="event.stopPropagation(); galleryNav(this, -1)">‹</button>
-             <button class="gallery-nav next" onclick="event.stopPropagation(); galleryNav(this, 1)">›</button>
+             ${l.imageUrls.map((url, i) => `<img src="${escAttr(url)}" alt="${alt}" loading="lazy" class="${i === 0 ? 'active' : ''}">`).join('')}
+             <button class="gallery-nav prev" aria-label="Previous photo" onclick="event.stopPropagation(); galleryNav(this, -1)">‹</button>
+             <button class="gallery-nav next" aria-label="Next photo" onclick="event.stopPropagation(); galleryNav(this, 1)">›</button>
              <div class="gallery-dots">${l.imageUrls.map((_, i) => `<span class="gallery-dot${i === 0 ? ' active' : ''}"></span>`).join('')}</div>
              <span class="gallery-count">1/${l.imageUrls.length}</span>
            </div>`
-        : `<img class="card-image" src="${l.imageUrl}" alt="${l.title}" loading="lazy">`)
+        : `<img class="card-image" src="${escAttr(l.imageUrl)}" alt="${alt}" loading="lazy">`)
       : `<div class="card-image-placeholder">
            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
              <rect x="3" y="3" width="18" height="18" rx="2"/>
@@ -1336,42 +1618,49 @@ function renderCards(listings) {
            </svg>
          </div>`;
 
+    const badge = l.status === 'pending' ? '<span class="card-badge pending">Pending</span>'
+      : l.status === 'coming-soon' ? '<span class="card-badge coming-soon">Coming Soon</span>' : '';
+
+    const stats = [
+      l.sqft ? { icon: STAT_ICONS.size, value: `${l.sqft.toLocaleString()} sqft.`, label: 'Size' } : null,
+      perSF ? { icon: STAT_ICONS.rate, value: perSF, label: 'Per SF / yr' } : null,
+      l.leaseType ? { icon: STAT_ICONS.lease, value: l.leaseType, label: 'Lease' } : null
+    ].filter(Boolean);
+
+    const detailUrl = escAttr(l.detailUrl || APPFOLIO_FALLBACK);
+    const applyUrl = escAttr(l.applyUrl || l.detailUrl || APPFOLIO_FALLBACK);
+
     return `
     <div class="property-card" data-id="${l.id}" onclick="highlightProperty('${l.id}')">
-      ${imageHTML}
+      <div class="card-media">
+        ${imageHTML}
+        ${badge}
+        <div class="card-overlay-title">${l.title}</div>
+      </div>
       <div class="card-body">
-        <div class="card-top">
-          <span class="card-type">${l.type || 'Commercial'}</span>
-          <div class="card-title">${l.title}</div>
-          <div class="card-address">${l.address || ''}</div>
-          <div class="card-description">${l.description || ''}</div>
-        </div>
-        <div class="card-bottom">
-          <div>
-            <div class="card-price">${rent} <span>/mo</span></div>
-            <div class="card-status ${l.status || 'available'}">
-              <span class="status-dot"></span>
-              ${statusLabel(l)}
-            </div>
-          </div>
-          <div class="card-meta">
-            <div class="meta-item">
-              <div class="meta-value">${sqftDisplay}</div>
-              <div class="meta-label">Sq Ft</div>
-            </div>
-            <div class="meta-item">
-              <div class="meta-value">${perSF}</div>
-              <div class="meta-label">$/SF/YR</div>
-            </div>
-          </div>
-        </div>
-        <a class="card-cta" href="${l.detailUrl || l.applyUrl || APPFOLIO_FALLBACK}" target="_blank" onclick="event.stopPropagation()">
-          View Details &amp; Apply
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
+        <div class="card-price">${rent}</div>
+        ${stats.length ? `<div class="card-stats">${stats.map(st => `
+          <div class="stat">${st.icon}<div class="stat-value">${st.value}</div><div class="stat-label">${st.label}</div></div>`).join('')}
+        </div>` : ''}
+        ${l.description ? `<div class="card-description">${l.description}</div>` : ''}
+        <div class="card-avail ${l.status}">${availabilityHTML(l)}</div>
+      </div>
+      <div class="card-actions">
+        <a class="btn-details" href="${detailUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">View Details</a>
+        <a class="btn-apply" href="${applyUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Apply Now</a>
       </div>
     </div>`;
   }).join('');
+}
+
+function toggleMap() {
+  const layout = document.getElementById('listingsLayout');
+  const hidden = layout.classList.toggle('map-hidden');
+  document.getElementById('toggleMapBtn').textContent = hidden ? 'Show Map' : 'Hide Map';
+  if (!hidden) {
+    map.invalidateSize();
+    fitToListings();
+  }
 }
 
 function renderMarkers(listings) {
@@ -1543,6 +1832,8 @@ function closeFilterModal() {
 
 // Desktop filters
 document.getElementById('applyFilters').addEventListener('click', applyFilters);
+document.getElementById('sortSelect').addEventListener('change', () => renderCards(lastRendered));
+document.getElementById('toggleMapBtn').addEventListener('click', toggleMap);
 document.getElementById('clearFilters').addEventListener('click', clearFilters);
 document.querySelectorAll('.filter-bar select').forEach(el => {
   el.addEventListener('change', applyFilters);
