@@ -1,17 +1,59 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-09T17:37:58.701Z",
+    "lastUpdated": "2026-12-10T01:11:11.984Z",
     "source": "https://greyrockcommercial.appfolio.com/listings",
-    "listingCount": 4,
+    "listingCount": 5,
     "noVacancies": false,
     "previousCount": 4,
     "hasChanges": true,
-    "contentHash": "-ceitwp",
-    "scrapeDurationMs": 5908,
+    "contentHash": "-7dmy5t",
+    "scrapeDurationMs": 8240,
     "warnings": [],
     "version": "2.0.0"
   },
   "listings": [
+    {
+      "id": "9f9aa48c-278a-4ce7-aec0-dd64293ee8ae",
+      "title": "565 Cabarrus Ave W, Concord, NC 28027\n    MAP",
+      "address": "565 Cabarrus Ave W, Concord, NC 28027",
+      "city": "Concord",
+      "type": "Commercial",
+      "leaseType": "Gross",
+      "rent": 2300,
+      "sqft": 1200,
+      "rentPerSF": 23,
+      "description": "Discover this versatile 1,200 SF commercial space located along Cabarrus Avenue in Concord, NC. Offering excellent visibility, high traffic exposure, and signage opportunities, this property is well suited for professional office, retail, salon, spa, wellness, or other service-based businesses.\n\nThe recently updated interior features a welcoming front reception area, four private rooms or offices, one restroom, a rear sink area, a utility/break room or flex space, and a dedicated storage room. Previously occupied by a salon/spa, the functional layout offers flexibility for a variety of business operations.\n\nThe property offers convenient rear parking and is ideally situated near downtown Concord, with easy access to Highway 29, Highway 601, and I-85.\n\nProperty Highlights\n\n-1,200 SF +/- of commercial space\n-Recently updated interior\n-Front reception area\n-Four private rooms/offices\n-One restroom\n-Rear sink area\n-Utility/break room or flex space\n-Dedicated storage room\n-Paved rear parking area\n-Excellent visibility along Cabarrus Avenue\n-Signage opportunities\n-Convenient access to major transportation corridors\n\nRental Terms\n\n-Annual Rental Rate: $23/SF\n-Monthly Rent: $2,300\n-Lease Type: Gross Lease\n-Application Fee: $120\n-Availability: Immediate\n\n-Additional Information: The washer and dryer will be removed. The refrigerator will remain.\n\nFor additional information or to schedule a private tour, contact GreyRock Commercial Real Estate at (704) 707-4656.",
+      "available": "Now",
+      "status": "available",
+      "utilities": null,
+      "imageUrl": "https://images.cdn.appfolio.com/greyrockcommercial/images/a6c97b40-ce1f-454b-96a7-c3ba881301ca/medium.jpg",
+      "imageUrls": [
+        "https://images.cdn.appfolio.com/greyrockcommercial/images/a6c97b40-ce1f-454b-96a7-c3ba881301ca/medium.jpg",
+        "https://images.cdn.appfolio.com/greyrockcommercial/images/d2272c82-99d9-4f34-a3a1-b468c8c0501e/medium.jpg",
+        "https://images.cdn.appfolio.com/greyrockcommercial/images/aba0da20-19f7-4d59-8bfc-dfe785159ea3/medium.jpg",
+        "https://images.cdn.appfolio.com/greyrockcommercial/images/dc3dca8f-68d9-4d42-8f49-04bb32fd888c/medium.jpg",
+        "https://images.cdn.appfolio.com/greyrockcommercial/images/3f7ccaf9-45ff-43e8-979a-73e0ac508cf0/medium.jpg",
+        "https://images.cdn.appfolio.com/greyrockcommercial/images/ecae6c22-ed36-4289-a2a9-1eef1674c54b/medium.jpg",
+        "https://images.cdn.appfolio.com/greyrockcommercial/images/d34a973c-e673-4144-9ada-4899d69ae22c/medium.jpg",
+        "https://images.cdn.appfolio.com/greyrockcommercial/images/a9d3f7ad-269f-4ab8-8292-3885c2a4a26f/medium.jpg",
+        "https://images.cdn.appfolio.com/greyrockcommercial/images/c6df0cfa-a23f-4414-8098-e2e3721d24fe/medium.jpg",
+        "https://images.cdn.appfolio.com/greyrockcommercial/images/58b7a64c-eee9-4c87-a78a-d346738f6a3a/medium.jpg",
+        "https://images.cdn.appfolio.com/greyrockcommercial/images/041173d8-4e15-491a-9546-cf62255158f3/medium.jpg",
+        "https://images.cdn.appfolio.com/greyrockcommercial/images/7e7ab3cf-6b80-4914-8e35-b8b62d2c7a13/medium.jpg",
+        "https://images.cdn.appfolio.com/greyrockcommercial/images/52961bfd-b123-4b48-89bc-4250e7b6898e/medium.jpg",
+        "https://images.cdn.appfolio.com/greyrockcommercial/images/f726c75a-fbd8-4019-bb7d-6cfb30c7fe32/medium.jpg",
+        "https://images.cdn.appfolio.com/greyrockcommercial/images/930e96d8-9a1a-4146-9ca5-c044856b1e8f/medium.jpg",
+        "https://images.cdn.appfolio.com/greyrockcommercial/images/2e2e3343-214b-4295-88a0-5c1776920d8b/medium.jpg",
+        "https://images.cdn.appfolio.com/greyrockcommercial/images/1544d660-0be0-4da6-aaa3-f941b031eeda/medium.jpg",
+        "https://images.cdn.appfolio.com/greyrockcommercial/images/01caf037-11d9-4e94-b716-79d528a2b8b5/medium.jpg",
+        "https://images.cdn.appfolio.com/greyrockcommercial/images/78bbb530-1609-40ad-a9fd-add7608d9183/medium.jpg",
+        "https://images.cdn.appfolio.com/greyrockcommercial/images/4b283d36-ce3c-4ca1-baea-6bacbd11176f/medium.jpg"
+      ],
+      "detailUrl": "https://greyrockcommercial.appfolio.com/listings/detail/9f9aa48c-278a-4ce7-aec0-dd64293ee8ae",
+      "applyUrl": "https://greyrockcommercial.appfolio.com/listings/rental_applications/new?listable_uid=9f9aa48c-278a-4ce7-aec0-dd64293ee8ae&source=Website",
+      "lat": 35.40827574304677,
+      "lng": -80.57741903029628
+    },
     {
       "id": "095f91bb-0eef-4204-bf84-1642382604af",
       "title": "354 Union Cemetery Rd. SW, Concord, NC 28027\n    MAP",
@@ -37,8 +79,8 @@
       ],
       "detailUrl": "https://greyrockcommercial.appfolio.com/listings/detail/095f91bb-0eef-4204-bf84-1642382604af",
       "applyUrl": "https://greyrockcommercial.appfolio.com/listings/rental_applications/new?listable_uid=095f91bb-0eef-4204-bf84-1642382604af&source=Website",
-      "lat": 35.411079555346205,
-      "lng": -80.57931038148148
+      "lat": 35.40880379804422,
+      "lng": -80.58123827451251
     },
     {
       "id": "12cfc941-0500-4ecd-9d6c-028f85d622f0",
@@ -50,7 +92,7 @@
       "rent": 2995,
       "sqft": 2682,
       "rentPerSF": 13.4,
-      "description": "Industrial / Flex Space for Lease – Prime Concord Location\n\n2035 Wilshire Court SW | Concord, NC 28025\n\nExcellent opportunity to lease a versatile 2,682 SF industrial/flex property situated on approximately 0.77 acres in an established Concord industrial area.\n\nPreviously occupied by a hydraulic and machinery repair business, this property offers a functional layout ideal for automotive-related services, equipment repair, contractors, light manufacturing, warehousing, and other permitted industrial uses.\n\nThe building features a spacious open workshop with three overhead garage doors, a customer reception/waiting area, two office spaces, and a bathroom. The property also offers a generous paved area for parking, vehicle access, and maneuverability.\n\nConveniently located near Highway 601, US-29, and the I-85 corridor, providing accessibility throughout Concord, Cabarrus County, and the greater Charlotte region.\n\nProperty Highlights:\n\n-2,682 SF industrial/flex building\n-Approximately 0.77-acre parcel\n-I-1 industrial zoning\n-Three overhead garage doors\n-Large open workshop/warehouse area\n-Reception/waiting area and two offices\n-One bathroom\n-Paved parking and vehicle maneuvering area\n-Steel-frame construction\n-Convenient access to major transportation corridors\n\nRental Terms\n\n-Monthly Rent: $2,995\n-Lease Type: Modified Gross\n-Application Fee: $120\n\nAvailable: November 1, 2026\n\nFor additional information or to schedule a private tour, contact GreyRock Commercial Real Estate at (704) 707-4656.\n\nAll proposed uses are subject to applicable zoning requirements and landlord approval.",
+      "description": "**PENDING** Industrial / Flex Space for Lease – Prime Concord Location\n\n2035 Wilshire Court SW | Concord, NC 28025\n\nExcellent opportunity to lease a versatile 2,682 SF industrial/flex property situated on approximately 0.77 acres in an established Concord industrial area.\n\nPreviously occupied by a hydraulic and machinery repair business, this property offers a functional layout ideal for automotive-related services, equipment repair, contractors, light manufacturing, warehousing, and other permitted industrial uses.\n\nThe building features a spacious open workshop with three overhead garage doors, a customer reception/waiting area, two office spaces, and a bathroom. The property also offers a generous paved area for parking, vehicle access, and maneuverability.\n\nConveniently located near Highway 601, US-29, and the I-85 corridor, providing accessibility throughout Concord, Cabarrus County, and the greater Charlotte region.\n\nProperty Highlights:\n\n-2,682 SF industrial/flex building\n-Approximately 0.77-acre parcel\n-I-1 industrial zoning\n-Three overhead garage doors\n-Large open workshop/warehouse area\n-Reception/waiting area and two offices\n-One bathroom\n-Paved parking and vehicle maneuvering area\n-Steel-frame construction\n-Convenient access to major transportation corridors\n\nRental Terms\n\n-Monthly Rent: $2,995\n-Lease Type: Modified Gross\n-Application Fee: $120\n\nAvailable: November 1, 2026\n\nFor additional information or to schedule a private tour, contact GreyRock Commercial Real Estate at (704) 707-4656.\n\nAll proposed uses are subject to applicable zoning requirements and landlord approval.",
       "available": "Now",
       "status": "available",
       "utilities": null,
@@ -69,8 +111,8 @@
       ],
       "detailUrl": "https://greyrockcommercial.appfolio.com/listings/detail/12cfc941-0500-4ecd-9d6c-028f85d622f0",
       "applyUrl": "https://greyrockcommercial.appfolio.com/listings/rental_applications/new?listable_uid=12cfc941-0500-4ecd-9d6c-028f85d622f0&source=Website",
-      "lat": 35.409129589801516,
-      "lng": -80.5818185383898
+      "lat": 35.4069536945847,
+      "lng": -80.57850787609465
     },
     {
       "id": "75473018-bd95-4e11-9976-b673661e1fa2",
@@ -103,8 +145,8 @@
       ],
       "detailUrl": "https://greyrockcommercial.appfolio.com/listings/detail/75473018-bd95-4e11-9976-b673661e1fa2",
       "applyUrl": "https://greyrockcommercial.appfolio.com/listings/rental_applications/new?listable_uid=75473018-bd95-4e11-9976-b673661e1fa2&source=Website",
-      "lat": 35.582953671433124,
-      "lng": -80.81000597392953
+      "lat": 35.5865891910271,
+      "lng": -80.81082157606548
     },
     {
       "id": "a4c7f993-5d21-4f85-bc11-a05e9076ede2",
@@ -156,8 +198,8 @@
       ],
       "detailUrl": "https://greyrockcommercial.appfolio.com/listings/detail/a4c7f993-5d21-4f85-bc11-a05e9076ede2",
       "applyUrl": "https://greyrockcommercial.appfolio.com/listings/rental_applications/new?listable_uid=a4c7f993-5d21-4f85-bc11-a05e9076ede2&source=Website",
-      "lat": 35.586876127321,
-      "lng": -80.80769454691124
+      "lat": 35.58352191361379,
+      "lng": -80.80976409924602
     }
   ]
 }
