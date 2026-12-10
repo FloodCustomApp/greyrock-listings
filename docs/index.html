@@ -8,6 +8,9 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@400;500;600;700&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- Marker clustering (numbered circles for listings that sit close together) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <!-- Vector basemap renderer (crisp on any screen) + Leaflet binding -->
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css" />
 <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
@@ -25,6 +28,8 @@
     --text-muted: #6b7280;
     --accent: #c8a97e;
     --accent-hover: #d4b98e;
+    --pin: #e23a2e;
+    --pin-active: #a31810;
     --accent-dim: rgba(200,169,126,0.15);
     --green: #34d399;
     --red: #f87171;
@@ -389,7 +394,7 @@
     position: sticky;
     top: 24px;
     height: calc(100vh - 48px);
-    max-height: 700px;
+    max-height: 860px;
     border-radius: var(--radius-lg);
     overflow: hidden;
     border: 1px solid var(--border);
@@ -403,38 +408,111 @@
     background: var(--bg-card) !important;
     color: var(--text-primary) !important;
     border-radius: var(--radius) !important;
-    box-shadow: var(--shadow) !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35) !important;
     border: 1px solid var(--border) !important;
+    padding: 0 !important;
+    overflow: hidden;
   }
 
   .leaflet-popup-tip { background: var(--bg-card) !important; }
 
   .leaflet-popup-content {
-    margin: 12px 16px !important;
+    margin: 0 !important;
+    width: 260px !important;
     font-family: 'DM Sans', sans-serif !important;
     line-height: 1.5 !important;
   }
 
-  .popup-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
-  .popup-address { color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 8px; }
-  .popup-price { color: var(--accent); font-weight: 700; font-size: 1.1rem; }
-  .popup-meta { display: flex; gap: 12px; margin-top: 4px; font-size: 0.78rem; color: var(--text-muted); }
-
-  .custom-marker {
-    background: var(--accent);
-    border: 2px solid #fff;
+  .leaflet-container a.leaflet-popup-close-button {
+    top: 8px;
+    right: 8px;
+    width: 26px;
+    height: 26px;
+    line-height: 24px;
     border-radius: 50%;
-    width: 14px;
-    height: 14px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-    transition: transform 0.2s ease;
+    background: rgba(15,17,20,0.75);
+    color: #fff;
+    font-size: 18px;
+    text-align: center;
   }
+  .leaflet-container a.leaflet-popup-close-button:hover { background: rgba(15,17,20,0.95); color: #fff; }
 
-  .custom-marker.active {
-    transform: scale(1.5);
-    background: #fff;
-    border-color: var(--accent);
+  .popup-photo { display: block; width: 100%; height: 140px; object-fit: cover; background: var(--bg-secondary); }
+  .popup-body { padding: 12px 14px 14px; }
+  .popup-title { font-weight: 600; font-size: 0.95rem; line-height: 1.3; margin-bottom: 2px; }
+  .popup-address { color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 8px; }
+  .popup-price { color: var(--accent); font-weight: 700; font-size: 1.1rem; margin-top: 6px; white-space: nowrap; }
+  .popup-price span { font-size: 0.75rem; font-weight: 400; color: var(--text-muted); }
+  .popup-meta { font-size: 0.78rem; color: var(--text-secondary); }
+  .popup-status { display: inline-flex; align-items: center; gap: 5px; font-size: 0.74rem; font-weight: 500; margin-top: 6px; }
+  .popup-status.available { color: var(--green); }
+  .popup-status.coming-soon { color: var(--accent); }
+  .popup-status.pending { color: var(--yellow); }
+  .leaflet-container a.popup-cta {
+    display: block;
+    margin-top: 12px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #14161a;
+    font-weight: 600;
+    font-size: 0.82rem;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s ease;
   }
+  .leaflet-container a.popup-cta:hover { background: var(--accent-hover); }
+
+  /* Teardrop pins. Leaflet positions the outer element with a transform,
+     so hover/active scaling goes on the inner SVG. */
+  .pin-icon { background: none; border: none; }
+  .pin-icon svg {
+    display: block;
+    width: 32px;
+    height: 42px;
+    overflow: visible;
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.35));
+    transform-origin: 50% 100%;
+    transition: transform 0.15s ease;
+  }
+  .pin-icon .pin-body { fill: var(--pin); stroke: #fff; stroke-width: 2; }
+  .pin-icon .pin-dot { fill: #fff; }
+  .pin-icon:hover svg { transform: scale(1.12); }
+  .pin-icon.active svg { transform: scale(1.3); }
+  .pin-icon.active .pin-body { fill: var(--pin-active); }
+
+  /* Numbered cluster circles */
+  .pin-cluster { background: none; border: none; }
+  .pin-cluster div {
+    width: 38px;
+    height: 38px;
+    margin: 5px;
+    border-radius: 50%;
+    background: var(--pin);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 6px rgba(226,58,46,0.28), 0 3px 8px rgba(0,0,0,0.35);
+    color: #fff;
+    font: 700 15px/34px 'DM Sans', sans-serif;
+    text-align: center;
+    transition: transform 0.15s ease;
+  }
+  .pin-cluster:hover div { transform: scale(1.1); }
+
+  /* Reset Map button */
+  .map-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #fff;
+    color: #1a1d23;
+    font: 600 0.8rem 'DM Sans', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.35);
+  }
+  .map-reset-btn:hover { background: #f1f1f1; }
 
   /* ─── PROPERTY CARDS ─── */
   .cards-container {
@@ -656,10 +734,12 @@
   .card-status { display: inline-flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 500; margin-top: 10px; }
   .card-status.available { color: var(--green); }
   .card-status.coming-soon { color: var(--accent); }
+  .card-status.pending { color: var(--yellow); }
 
   .status-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
   .available .status-dot { background: var(--green); }
   .coming-soon .status-dot { background: var(--accent); }
+  .pending .status-dot { background: var(--yellow); }
 
   .card-cta {
     display: inline-flex;
@@ -725,7 +805,7 @@
   @media (max-width: 1024px) {
     .container { padding-top: 160px; }
     .listings-layout { grid-template-columns: 1fr; }
-    .map-container { position: relative; top: 0; height: 400px; max-height: 400px; }
+    .map-container { position: relative; top: 0; height: 480px; max-height: 480px; }
     .cards-container { max-height: none; overflow-y: visible; }
   }
 
@@ -739,6 +819,7 @@
     .filter-bar { display: none !important; }
     .mobile-filter-btn { display: flex; }
     .property-card { grid-template-columns: 1fr; }
+    .map-container { height: 420px; max-height: 420px; }
     .card-image, .card-image-placeholder, .card-gallery, .card-gallery img { min-height: 180px; max-height: 200px; }
   }
 
@@ -980,7 +1061,35 @@ const APPFOLIO_FALLBACK = 'https://greyrockcommercial.appfolio.com/listings';
 
 // ─── GLOBAL STATE ──────────────────────────────────────────────────────────────
 let LISTINGS = [];
-let map, markers = {}, activeCardId = null;
+let map, clusterGroup, lastBounds = null, markers = {}, activeCardId = null;
+
+// AppFolio puts a "MAP" link inside the listing heading; older scrapes kept
+// that text in the title.
+function cleanTitle(t) {
+  return String(t || '').replace(/\s+/g, ' ').replace(/\s*\bMAP$/, '').trim();
+}
+
+// A listing is pending when the scraper says so, or when the description or
+// title is flagged the way the client writes it ("**PENDING** ...").
+function isPending(l) {
+  if (l.status === 'pending') return true;
+  const flag = /\*\*\s*pending\s*\*\*|\bPENDING\b/;
+  return flag.test(l.description || '') || flag.test(l.title || '');
+}
+
+function normalizeListing(l) {
+  return { ...l, title: cleanTitle(l.title), status: isPending(l) ? 'pending' : (l.status || 'available') };
+}
+
+function statusLabel(l) {
+  if (l.status === 'pending') return 'Pending';
+  if (l.status === 'available') return 'Available Now';
+  return 'Available ' + (l.available || '');
+}
+
+function escAttr(v) {
+  return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
 
 // ─── DATA FETCHING ─────────────────────────────────────────────────────────────
 
@@ -1032,7 +1141,7 @@ async function loadListings() {
       return;
     }
 
-    LISTINGS = data.listings;
+    LISTINGS = data.listings.map(normalizeListing);
     initializeUI();
     
   } catch (err) {
@@ -1101,25 +1210,90 @@ function populateFilters() {
 // ─── MAP SETUP ─────────────────────────────────────────────────────────────────
 
 function initMap() {
-  map = L.map('map', { zoomControl: true, scrollWheelZoom: true }).setView([35.32, -80.85], 10);
+  // maxZoom is required by the cluster layer (the vector basemap doesn't set one).
+  map = L.map('map', { zoomControl: true, scrollWheelZoom: true, maxZoom: 19 }).setView([35.32, -80.85], 10);
 
-  // Vector basemap from OpenFreeMap (free, no API key). "Positron" is a
-  // light-gray style with labels; vector rendering stays crisp on any screen.
+  // Vector basemap from OpenFreeMap (free, no API key). "Liberty" is the
+  // full-color style: green land, blue water, colored highways and shields.
   // (CARTO raster basemaps started requiring a key, which showed an
   // "API KEY REQUIRED" watermark.)
   L.maplibreGL({
-    style: 'https://tiles.openfreemap.org/styles/positron',
+    style: 'https://tiles.openfreemap.org/styles/liberty',
     attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
+
+  // Listings that sit close together collapse into a numbered circle that
+  // zooms in on click (and fans out if they share a building).
+  clusterGroup = L.markerClusterGroup({
+    showCoverageOnHover: false,
+    maxClusterRadius: 45,
+    spiderfyOnMaxZoom: true,
+    iconCreateFunction: c => L.divIcon({
+      className: 'pin-cluster',
+      html: `<div>${c.getChildCount()}</div>`,
+      iconSize: [48, 48],
+      iconAnchor: [24, 24]
+    })
+  }).addTo(map);
+
+  // Reset Map button
+  const ResetControl = L.Control.extend({
+    options: { position: 'topright' },
+    onAdd() {
+      const btn = L.DomUtil.create('button', 'map-reset-btn');
+      btn.type = 'button';
+      btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reset Map';
+      L.DomEvent.disableClickPropagation(btn);
+      L.DomEvent.on(btn, 'click', resetMap);
+      return btn;
+    }
+  });
+  map.addControl(new ResetControl());
 }
+
+function fitToListings() {
+  if (lastBounds && lastBounds.length > 0) {
+    map.fitBounds(lastBounds, { padding: [60, 60], maxZoom: 15 });
+  }
+}
+
+function resetMap() {
+  map.closePopup();
+  if (activeCardId) {
+    const card = document.querySelector(`.property-card[data-id="${activeCardId}"]`);
+    if (card) card.classList.remove('active');
+    if (markers[activeCardId]) markers[activeCardId].setIcon(createIcon(false));
+    activeCardId = null;
+  }
+  fitToListings();
+}
+
+const PIN_SVG = '<svg viewBox="0 0 32 42" aria-hidden="true"><path class="pin-body" d="M16 1C7.7 1 1 7.7 1 16c0 10.8 15 25 15 25s15-14.2 15-25C31 7.7 24.3 1 16 1z"/><circle class="pin-dot" cx="16" cy="16" r="5.5"/></svg>';
 
 function createIcon(active = false) {
   return L.divIcon({
-    className: 'custom-marker' + (active ? ' active' : ''),
-    iconSize: [14, 14],
-    iconAnchor: [7, 7],
-    popupAnchor: [0, -10]
+    className: 'pin-icon' + (active ? ' active' : ''),
+    html: PIN_SVG,
+    iconSize: [32, 42],
+    iconAnchor: [16, 42],
+    popupAnchor: [0, -40]
   });
+}
+
+function popupHTML(l) {
+  const rent = l.rent ? `$${l.rent.toLocaleString()} <span>/mo</span>` : 'Contact for pricing';
+  const meta = [l.sqft ? l.sqft.toLocaleString() + ' sq ft' : '', l.type || ''].filter(Boolean).join(' · ');
+  const showAddress = l.address && l.address !== l.title;
+  return `
+    ${l.imageUrl ? `<img class="popup-photo" src="${escAttr(l.imageUrl)}" alt="${escAttr(l.title)}" loading="lazy">` : ''}
+    <div class="popup-body">
+      <div class="popup-title">${l.title}</div>
+      ${showAddress ? `<div class="popup-address">${l.address}</div>` : ''}
+      <div class="popup-price">${rent}</div>
+      ${meta ? `<div class="popup-meta">${meta}</div>` : ''}
+      <div class="popup-status ${l.status}"><span class="status-dot"></span>${statusLabel(l)}</div>
+      <a class="popup-cta" href="${escAttr(l.detailUrl || l.applyUrl || APPFOLIO_FALLBACK)}" target="_blank" rel="noopener">View Details &amp; Apply →</a>
+    </div>`;
 }
 
 // ─── RENDER FUNCTIONS ──────────────────────────────────────────────────────────
@@ -1177,7 +1351,7 @@ function renderCards(listings) {
             <div class="card-price">${rent} <span>/mo</span></div>
             <div class="card-status ${l.status || 'available'}">
               <span class="status-dot"></span>
-              ${l.status === 'available' ? 'Available Now' : 'Available ' + (l.available || '')}
+              ${statusLabel(l)}
             </div>
           </div>
           <div class="card-meta">
@@ -1201,34 +1375,24 @@ function renderCards(listings) {
 }
 
 function renderMarkers(listings) {
-  Object.values(markers).forEach(m => map.removeLayer(m));
+  clusterGroup.clearLayers();
   markers = {};
   const bounds = [];
 
   listings.forEach(l => {
     if (!l.lat || !l.lng) return;
 
-    const rent = l.rent ? `$${l.rent.toLocaleString()}/mo` : 'Contact';
-    const marker = L.marker([l.lat, l.lng], { icon: createIcon() })
-      .addTo(map)
-      .bindPopup(`
-        <div class="popup-title">${l.title}</div>
-        <div class="popup-address">${l.address || ''}</div>
-        <div class="popup-price">${rent}</div>
-        <div class="popup-meta">
-          <span>${l.sqft ? l.sqft.toLocaleString() + ' sq ft' : ''}</span>
-          <span>${l.type || ''}</span>
-        </div>
-      `, { closeButton: false });
+    const marker = L.marker([l.lat, l.lng], { icon: createIcon(), title: l.title })
+      .bindPopup(popupHTML(l), { minWidth: 260, maxWidth: 260, autoPanPadding: [30, 30] });
 
-    marker.on('click', () => highlightProperty(l.id));
+    marker.on('click', () => highlightProperty(l.id, true));
     markers[l.id] = marker;
+    clusterGroup.addLayer(marker);
     bounds.push([l.lat, l.lng]);
   });
 
-  if (bounds.length > 0) {
-    map.fitBounds(bounds, { padding: [40, 40], maxZoom: 12 });
-  }
+  lastBounds = bounds;
+  fitToListings();
 }
 
 function galleryNav(btn, direction) {
@@ -1245,7 +1409,7 @@ function galleryNav(btn, direction) {
   if (countEl) countEl.textContent = `${idx + 1}/${imgs.length}`;
 }
 
-function highlightProperty(id) {
+function highlightProperty(id, fromMap = false) {
   if (activeCardId) {
     const prevCard = document.querySelector(`.property-card[data-id="${activeCardId}"]`);
     if (prevCard) prevCard.classList.remove('active');
@@ -1260,9 +1424,11 @@ function highlightProperty(id) {
   }
 
   if (markers[id]) {
-    markers[id].setIcon(createIcon(true));
-    markers[id].openPopup();
-    map.panTo(markers[id].getLatLng(), { animate: true });
+    const marker = markers[id];
+    marker.setIcon(createIcon(true));
+    // From a card: zoom in far enough to break the pin out of its cluster,
+    // then open its popup. From the map, Leaflet has already opened it.
+    if (!fromMap) clusterGroup.zoomToShowLayer(marker, () => marker.openPopup());
   }
 }
 
