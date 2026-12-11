@@ -1,13 +1,13 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-11T07:51:44.612Z",
+    "lastUpdated": "2026-12-11T20:27:40.439Z",
     "source": "https://greyrockcommercial.appfolio.com/listings",
     "listingCount": 4,
     "noVacancies": false,
-    "previousCount": 5,
+    "previousCount": 4,
     "hasChanges": true,
-    "contentHash": "8i1q2h",
-    "scrapeDurationMs": 6717,
+    "contentHash": "xyaisi",
+    "scrapeDurationMs": 5483,
     "warnings": [],
     "version": "2.0.0"
   },
@@ -51,8 +51,8 @@
       ],
       "detailUrl": "https://greyrockcommercial.appfolio.com/listings/detail/9f9aa48c-278a-4ce7-aec0-dd64293ee8ae",
       "applyUrl": "https://greyrockcommercial.appfolio.com/listings/rental_applications/new?listable_uid=9f9aa48c-278a-4ce7-aec0-dd64293ee8ae&source=Website",
-      "lat": 35.40727668946212,
-      "lng": -80.5814943044306
+      "lat": 35.41008632356682,
+      "lng": -80.58148483659815
     },
     {
       "id": "095f91bb-0eef-4204-bf84-1642382604af",
@@ -79,8 +79,8 @@
       ],
       "detailUrl": "https://greyrockcommercial.appfolio.com/listings/detail/095f91bb-0eef-4204-bf84-1642382604af",
       "applyUrl": "https://greyrockcommercial.appfolio.com/listings/rental_applications/new?listable_uid=095f91bb-0eef-4204-bf84-1642382604af&source=Website",
-      "lat": 35.408676962495825,
-      "lng": -80.58079182853375
+      "lat": 35.40959458442301,
+      "lng": -80.57899281563232
     },
     {
       "id": "75473018-bd95-4e11-9976-b673661e1fa2",
@@ -113,8 +113,8 @@
       ],
       "detailUrl": "https://greyrockcommercial.appfolio.com/listings/detail/75473018-bd95-4e11-9976-b673661e1fa2",
       "applyUrl": "https://greyrockcommercial.appfolio.com/listings/rental_applications/new?listable_uid=75473018-bd95-4e11-9976-b673661e1fa2&source=Website",
-      "lat": 35.585326655303895,
-      "lng": -80.81258399754796
+      "lat": 35.585084957217724,
+      "lng": -80.81235225084433
     },
     {
       "id": "a4c7f993-5d21-4f85-bc11-a05e9076ede2",
@@ -166,8 +166,8 @@
       ],
       "detailUrl": "https://greyrockcommercial.appfolio.com/listings/detail/a4c7f993-5d21-4f85-bc11-a05e9076ede2",
       "applyUrl": "https://greyrockcommercial.appfolio.com/listings/rental_applications/new?listable_uid=a4c7f993-5d21-4f85-bc11-a05e9076ede2&source=Website",
-      "lat": 35.584494079848014,
-      "lng": -80.80806893742843
+      "lat": 35.585509440866126,
+      "lng": -80.80798219898949
     }
   ]
 }
